@@ -1,0 +1,45 @@
+Cleaning up...
+Starting Hardhat Node...
+Waiting for node to start...
+Deploying Contracts...
+Compiled 14 Solidity files successfully (evm target: cancun).
+Deploying contracts with the account: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Configuration:
+ - Genesis Root: 0x0000000000000000000000000000000000000000000000000000000000000000
+ - Force Inclusion Delay: 50 blocks
+MockVerifier deployed to: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+CalldataDA deployed to: 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+BlobDA deployed to: 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0
+TestBlobDA deployed to: 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9
+ZKRollupBridge deployed to: 0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9
+Registered CalldataDA (ID 0)
+Registered TestBlobDA (ID 1)
+Deployments saved to /app/deployments.json
+grep: contracts/hardhat.log: No such file or directory
+Bridge Address: 0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9
+Installing python deps...
+Collecting psycopg2-binary
+  Downloading psycopg2_binary-2.9.11-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Downloading psycopg2_binary-2.9.11-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.2/4.2 MB 11.1 MB/s  0:00:00
+Installing collected packages: psycopg2-binary
+Successfully installed psycopg2-binary-2.9.11
+Running Submitter...
+Generating traffic...
+{"timestamp":"2025-12-29T00:51:58.243827Z","level":"INFO","fields":{"message":"Metrics server listening on 0.0.0.0:9000"},"target":"submitter_rs::infrastructure::observability"}
+{"timestamp":"2025-12-29T00:51:58.283959Z","level":"INFO","fields":{"message":"Connected to SQLite"},"target":"submitter_rs::infrastructure::storage_sqlite"}
+{"timestamp":"2025-12-29T00:51:58.297695Z","level":"INFO","fields":{"message":"Using Mock Prover"},"target":"submitter_rs::startup"}
+{"timestamp":"2025-12-29T00:51:58.298858Z","level":"INFO","fields":{"message":"Seeding initial batch from config"},"target":"submitter_rs::startup"}
+{"timestamp":"2025-12-29T00:51:58.304762Z","level":"INFO","fields":{"message":"Orchestrator started"},"target":"submitter_rs::application::orchestrator"}
+{"timestamp":"2025-12-29T00:51:58.307115Z","level":"INFO","fields":{"message":"Processing batch"},"target":"submitter_rs::application::orchestrator","span":{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Discovered","name":"process_batch"},"spans":[{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Discovered","name":"process_batch"}]}
+{"timestamp":"2025-12-29T00:52:03.313321Z","level":"INFO","fields":{"message":"Processing batch"},"target":"submitter_rs::application::orchestrator","span":{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Proving","name":"process_batch"},"spans":[{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Proving","name":"process_batch"}]}
+{"timestamp":"2025-12-29T00:52:03.326140Z","level":"WARN","fields":{"message":"Batch 56ffe797-2dab-554c-9239-461881492490 failed (attempt 1/5): Failed to fetch state root: DA error: Failed to fetch state root: error sending request for url (http://127.0.0.1:8545/): error trying to connect: tcp connect error: Connection refused (os error 111). Retrying..."},"target":"submitter_rs::application::orchestrator","span":{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Proving","name":"process_batch"},"spans":[{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Proving","name":"process_batch"}]}
+{"timestamp":"2025-12-29T00:52:08.332318Z","level":"INFO","fields":{"message":"Processing batch"},"target":"submitter_rs::application::orchestrator","span":{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Proving","name":"process_batch"},"spans":[{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Proving","name":"process_batch"}]}
+{"timestamp":"2025-12-29T00:52:08.337910Z","level":"WARN","fields":{"message":"Batch 56ffe797-2dab-554c-9239-461881492490 failed (attempt 2/5): Failed to fetch state root: DA error: Failed to fetch state root: error sending request for url (http://127.0.0.1:8545/): error trying to connect: tcp connect error: Connection refused (os error 111). Retrying..."},"target":"submitter_rs::application::orchestrator","span":{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Proving","name":"process_batch"},"spans":[{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Proving","name":"process_batch"}]}
+Simulation running. Press Ctrl+C to stop.
+{"timestamp":"2025-12-29T00:52:13.344793Z","level":"INFO","fields":{"message":"Processing batch"},"target":"submitter_rs::application::orchestrator","span":{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Proving","name":"process_batch"},"spans":[{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Proving","name":"process_batch"}]}
+{"timestamp":"2025-12-29T00:52:13.346610Z","level":"WARN","fields":{"message":"Batch 56ffe797-2dab-554c-9239-461881492490 failed (attempt 3/5): Failed to fetch state root: DA error: Failed to fetch state root: error sending request for url (http://127.0.0.1:8545/): error trying to connect: tcp connect error: Connection refused (os error 111). Retrying..."},"target":"submitter_rs::application::orchestrator","span":{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Proving","name":"process_batch"},"spans":[{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Proving","name":"process_batch"}]}
+{"timestamp":"2025-12-29T00:52:18.352946Z","level":"INFO","fields":{"message":"Processing batch"},"target":"submitter_rs::application::orchestrator","span":{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Proving","name":"process_batch"},"spans":[{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Proving","name":"process_batch"}]}
+{"timestamp":"2025-12-29T00:52:18.355037Z","level":"WARN","fields":{"message":"Batch 56ffe797-2dab-554c-9239-461881492490 failed (attempt 4/5): Failed to fetch state root: DA error: Failed to fetch state root: error sending request for url (http://127.0.0.1:8545/): error trying to connect: tcp connect error: Connection refused (os error 111). Retrying..."},"target":"submitter_rs::application::orchestrator","span":{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Proving","name":"process_batch"},"spans":[{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Proving","name":"process_batch"}]}
+{"timestamp":"2025-12-29T00:52:23.360018Z","level":"INFO","fields":{"message":"Processing batch"},"target":"submitter_rs::application::orchestrator","span":{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Proving","name":"process_batch"},"spans":[{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Proving","name":"process_batch"}]}
+{"timestamp":"2025-12-29T00:52:23.361702Z","level":"WARN","fields":{"message":"Batch 56ffe797-2dab-554c-9239-461881492490 FAILED permanently after 5 attempts: Failed to fetch state root: DA error: Failed to fetch state root: error sending request for url (http://127.0.0.1:8545/): error trying to connect: tcp connect error: Connection refused (os error 111)"},"target":"submitter_rs::application::orchestrator","span":{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Proving","name":"process_batch"},"spans":[{"batch_id":"56ffe797-2dab-554c-9239-461881492490","status":"Proving","name":"process_batch"}]}

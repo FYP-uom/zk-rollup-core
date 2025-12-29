@@ -1,0 +1,120 @@
+services:
+  l1-node:
+    image: ghcr.io/nomicfoundation/hardhat:latest
+    working_dir: /app/contracts
+    command: ["npx", "hardhat", "node", "--hostname", "0.0.0.0"]
+    volumes:
+      - ./contracts:/app/contracts
+    ports:
+      - "8545:8545"
+    networks:
+      - rollup-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8545"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: submitter
+    ports:
+      - "5432:5432"
+    networks:
+      - rollup-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d submitter"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Ephemeral setup container
+  # Deploys the smart contracts to the L1 node.
+  setup:
+    # PROD: Use pre-built image from CI
+    image: ghcr.io/rollupx-fyp/contracts:latest
+    # DEV: Build from source for debugging
+    # build: ./contracts
+    # volumes:
+    #   - ./contracts:/app
+
+    working_dir: /app
+    volumes:
+      - shared-data:/data
+    environment:
+      GENESIS_ROOT: "0x0000000000000000000000000000000000000000000000000000000000000000"
+      FORCE_INCLUSION_DELAY: "50"
+    command: >
+      sh -c "
+        echo 'Waiting for L1 node...' &&
+        while ! nc -z l1-node 8545; do sleep 1; done &&
+        echo 'Deploying contracts...' &&
+        npx hardhat run scripts/deploy-test-net.ts --network host_docker &&
+        echo 'Contracts deployed.' &&
+        cp ../deployments.json /data/deployments.json
+      "
+    networks:
+      - rollup-net
+
+  # Mock Executor
+  executor-mock:
+    build:
+      context: .
+      dockerfile: scripts/Dockerfile.executor
+    environment:
+      DATABASE_URL: postgres://user:password@postgres:5432/submitter
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - rollup-net
+
+  # Archiver Service (Placeholder/Mock)
+  # This ensures data availability by indexing blobs before expiration.
+  archiver:
+    image: alpine:latest
+    command: ["sh", "-c", "echo 'Archiver started. Listening for blobs...' && tail -f /dev/null"]
+    networks:
+      - rollup-net
+    depends_on:
+      l1-node:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+  submitter:
+    # PROD: Use pre-built image from CI
+    image: ghcr.io/rollupx-fyp/submitter:latest
+    # DEV: Build locally for debugging
+    # build: ./submitter
+
+    environment:
+      DATABASE_URL: postgres://user:password@postgres:5432/submitter
+      RPC_URL: http://l1-node:8545
+      CHAIN_ID: 31337
+      SUBMITTER_PRIVATE_KEY: 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+      RUST_LOG: debug
+    volumes:
+      - ./submitter/submitter.yaml:/app/submitter.yaml
+      - shared-data:/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      l1-node:
+        condition: service_healthy
+      setup:
+        condition: service_completed_successfully
+      archiver:
+        condition: service_started
+    command: ["submitter-rs", "--config", "/app/submitter.yaml"]
+    networks:
+      - rollup-net
+
+networks:
+  rollup-net:
+
+volumes:
+  shared-data:

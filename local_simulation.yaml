@@ -1,0 +1,35 @@
+network:
+  rpc_url: "http://127.0.0.1:8545"
+  chain_id: 31337
+
+contracts:
+  bridge: "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9"
+
+da:
+  mode: "calldata"
+  blob_binding: "mock"
+  blob_index: 0
+
+batch:
+  data_file: "data.txt"
+  new_root: "0x0000000000000000000000000000000000000000000000000000000000000000"
+  blob_versioned_hash: "0x0000000000000000000000000000000000000000000000000000000000000000"
+
+fees:
+  policy: "standard"
+
+flow:
+  enable_forced_inclusion: false
+
+sequencer:
+  batch_size: 10
+  ordering_policy: "priority"
+
+aggregator:
+  compression: "state_diff"
+
+resilience:
+  max_retries: 5
+
+simulation:
+  mock_proving_time_ms: 100

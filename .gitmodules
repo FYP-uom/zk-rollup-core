@@ -1,0 +1,6 @@
+[submodule "contracts"]
+	path = contracts
+	url = https://github.com/RollupX-FYP/contracts.git
+[submodule "submitter"]
+	path = submitter
+	url = https://github.com/RollupX-FYP/submitter.git
